@@ -1,5 +1,5 @@
 Here is how Python’s single-threaded Event Loop juggles your tasks using the Ready Queue and the OS Waiting List (Selector):
-
+Using asyncio.gather() schedules all three calls on the Event Loop at the same time:
 How the Loop Works Step-by-Step
 
 1. Pop & Run (Execute Until Await): The Event Loop pulls a coroutine from the Ready Queue and runs its Python code on the main thread until it hits an await (like waiting for Gemini's API) or finishes.

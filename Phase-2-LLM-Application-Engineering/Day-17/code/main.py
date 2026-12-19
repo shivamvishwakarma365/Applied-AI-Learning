@@ -1,6 +1,8 @@
 from gemini_client import GeminiClient
 import asyncio
 
+# async defines a function that can pause (a coroutine), 
+# while await is the keyword inside it that actually triggers the pause while waiting for a slow task to finish.
 try:
     client = GeminiClient("gemini-3.1-flash-lite")
 except Exception as e:

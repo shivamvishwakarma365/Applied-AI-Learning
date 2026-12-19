@@ -36,7 +36,28 @@ class GeminiClient:
         except Exception as e:
             print("Error generating content asynchronously:", e)
             return ""
-
+    def prompt_stream(self,message:types.Content | list[types.Content],config:types.GenerateContentConfig | None = None):
+        try:
+            response=self.client.models._generate_content_stream(
+                model=self.model,
+                contents=message,
+                config=config
+            )
+            return response
+        except Exception as e:
+            print("Error generating content in stream:", e)
+            return ""
+    async def async_prompt_stream(self,message:types.Content | list[types.Content],config:types.GenerateContentConfig | None = None):
+        try:
+            response=await self.client.aio.models._generate_content_stream(
+                model=self.model,
+                contents=message,
+                config=config
+            )
+            return response
+        except Exception as e:
+            print("Error generating content in async stream:", e)
+            return ""
     def close(self):
         try:
             self.client.close()
